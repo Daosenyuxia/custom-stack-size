@@ -131,17 +131,17 @@ The config file lives at `.minecraft/config/custom-stack-size.json`:
 
 ## Default rules at a glance
 
-| Default stack | Items |
+| Items | Default stack |
 | --- | --- |
-| 64 | Totem of Undying, Ender Pearl, Egg, Snowball |
-| 64 | Empty bucket and all fish/milk/lava/water/powder-snow buckets |
-| 64 | 16 colored beds, 16 colored banners |
-| 64 | Regular / lingering / splash potions |
-| 64 | **Plain + 16 colored shulker boxes** |
-| 16 | Elytra, Cake |
-| 16 | Minecart, chest/furnace/hopper/TNT/command-block minecart |
-| 16 | Saddle, leather/iron/golden/diamond horse armor |
-| 16 | Nine wooden boats plus bamboo raft, and their chest variants |
+| Totem of Undying, Ender Pearl, Egg, Snowball | 64 |
+| Empty bucket and all fish/milk/lava/water/powder-snow buckets | 64 |
+| 16 colored beds, 16 colored banners | 64 |
+| Regular / lingering / splash potions | 64 |
+| **Plain + 16 colored shulker boxes** | **64** |
+| Elytra, Cake | 16 |
+| Minecart, chest/furnace/hopper/TNT/command-block minecart | 16 |
+| Saddle, leather/iron/golden/diamond horse armor | 16 |
+| Nine wooden boats plus bamboo raft, and their chest variants | 16 |
 
 ## How it works
 
