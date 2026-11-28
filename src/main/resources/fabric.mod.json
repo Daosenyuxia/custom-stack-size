@@ -1,0 +1,40 @@
+{
+	"schemaVersion": 1,
+	"id": "customstacksize",
+	"version": "${version}",
+	"name": "Custom Stack Size",
+	"description": "Customize the max stack size of any vanilla or modded item (e.g. Totem of Undying 1 -> 64) through a Mod Menu config screen with ID autocompletion. Hot-reloadable in game.",
+	"authors": [
+		"Daosenyuxia"
+	],
+	"contact": {
+		"homepage": "https://github.com/Daosenyuxia",
+		"sources": "https://github.com/Daosenyuxia"
+	},
+	"license": "MIT",
+	"icon": "assets/customstacksize/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+          "com.daosenyuxia.customstacksize.CustomStackSizeMod"
+		],
+		"client": [
+          "com.daosenyuxia.customstacksize.client.CustomStackSizeModClient"
+		],
+		"modmenu": [
+          "com.daosenyuxia.customstacksize.client.CustomStackSizeModMenu"
+		]
+	},
+	"mixins": [
+		"customstacksize.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
+	}
+}

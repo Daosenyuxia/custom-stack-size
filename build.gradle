@@ -1,0 +1,61 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+repositories {
+	maven {
+		name = 'TerraformersMC'
+		url = 'https://maven.terraformersmc.com/releases/'
+	}
+}
+
+loom {
+	splitEnvironmentSourceSets()
+
+	mods {
+		"customstacksize" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+
+	// Lifecycle events for the startup self-check; standard companion mod
+	// 用于启动自检的生命周期事件；标准配套模组
+	implementation "net.fabricmc.fabric-api:fabric-api:0.167.0+26.3"
+
+	// Compile against Mod Menu for the config screen entrypoint
+	// It stays optional at runtime: users without Mod Menu can still
+	// edit config/custom-stack-size.json and rely on the hot-reloader
+	// 针对配置界面入口编译依赖 Mod Menu
+	// 运行时它仍是可选的：未安装 Mod Menu 的用户仍可
+	// 直接编辑 config/custom-stack-size.json 并依赖热重载
+	implementation "com.terraformersmc:modmenu:${project.mod_menu_version}"
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	from("LICENSE")
+}

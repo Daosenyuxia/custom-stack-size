@@ -1,0 +1,16 @@
+{
+	"required": true,
+	"package": "com.daosenyuxia.customstacksize.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"mixins": [
+      "ItemInstanceMixin",
+      "ItemMixin",
+      "ItemStackMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
